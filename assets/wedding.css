@@ -1,0 +1,163 @@
+
+:root{--red:#9c2a30;--deep:#711d23;--cream:#fffdf9;--ink:#3e3331}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f5eeea;color:var(--ink);font-family:'Be Vietnam Pro',sans-serif;line-height:1.7}main{max-width:660px;margin:auto;background:var(--cream);box-shadow:0 0 50px #54272b20}section{padding:65px 26px;text-align:center}.serif{font-family:'Playfair Display',serif}.script{font-family:'Great Vibes',cursive;font-weight:400}.red{color:var(--red)}.eyebrow{letter-spacing:.28em;text-transform:uppercase;font-size:.73rem;font-weight:600}.divider{display:flex;align-items:center;justify-content:center;gap:16px;color:var(--red);margin:22px 0}.divider:before,.divider:after{content:"";width:60px;height:1px;background:#cfa6a5}.hero{min-height:92svh;display:flex;flex-direction:column;justify-content:center;position:relative;background:linear-gradient(#651d2475,#651d2460),url('images/anh-cuoi.webp') center 30%/cover,#86262b;color:white;border:12px solid #f4e8e1;outline:1px solid #b97b7b;outline-offset:-25px}.hero h1{font-size:clamp(3.4rem,12vw,5.4rem);line-height:1.15;margin:24px 0 4px}.hero .and{font-size:2.6rem}.hero .date{letter-spacing:.2em;font-size:1.1rem}.photo{aspect-ratio:3/4;background:#e8d8d2;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:150px 150px 8px 8px;position:relative}.photo img{width:100%;height:100%;object-fit:cover}.photo .placeholder{padding:24px;color:#876967;font-size:.9rem}.cover-photo{margin:30px auto 0;max-width:360px;border:7px solid white;box-shadow:0 10px 35px #541e2426}.parents{display:grid;grid-template-columns:1fr 1fr;gap:16px;font-size:.78rem}.parents strong{display:block;font-family:'Playfair Display',serif;font-size:1rem;line-height:1.6}.names{font-size:clamp(3rem,10vw,4.8rem);line-height:1.25;margin:16px 0}.heart{font-size:2.5rem;color:var(--red)}.red-panel{background:var(--red);color:#fff}.red-panel .red{color:#fff}.invitation{background:#fff;border:1px solid #9e6868;border-radius:200px 200px 12px 12px;padding:65px 23px 35px;color:var(--ink)}.invitation h2{font-size:3.4rem;line-height:1.1;margin:15px 0;color:var(--red)}.date-large{font-size:3.4rem;font-weight:700;color:var(--red);line-height:1.1}.small{font-size:.84rem}.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:25px 0}.countdown div{padding:12px 4px;background:#f4e8e5;border-radius:8px}.countdown strong{font-size:1.5rem;color:var(--red);display:block}.countdown span{font-size:.72rem}.gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}.gallery .photo{border-radius:8px;aspect-ratio:3/4}.gallery .photo:first-child{grid-column:span 2;aspect-ratio:4/3}.btn{display:inline-block;border:1px solid var(--red);color:var(--red);text-decoration:none;padding:12px 23px;border-radius:40px;margin-top:18px;font-weight:600;font-size:.85rem}.btn:hover{background:var(--red);color:#fff}footer{background:var(--deep);color:#fff;text-align:center;padding:45px 20px}footer .script{font-size:3rem}#music{position:fixed;right:18px;bottom:18px;background:var(--red);color:white;border:0;border-radius:50%;width:48px;height:48px;box-shadow:0 4px 15px #0003;cursor:pointer;display:none}@media(max-width:420px){section{padding:54px 20px}.parents{gap:8px;font-size:.7rem}.parents strong{font-size:.87rem}.invitation{padding:55px 17px 30px}.date-large{font-size:2.9rem}}
+
+/* Mobile typography and compact invitation card */
+.invitation-names{color:var(--red);margin:0 auto 12px;font-size:clamp(1.65rem,5.7vw,2.5rem);line-height:1.25;white-space:nowrap;letter-spacing:-.02em}
+.invitation-names span{font-family:Georgia,serif;font-size:.7em;vertical-align:.08em}
+.invitation{min-width:0}
+.invitation p{overflow-wrap:break-word}
+@media(max-width:600px){
+ section.red-panel{padding:30px 13px}
+ .invitation{border-radius:46% 46% 12px 12px / 110px 110px 12px 12px;padding:70px 17px 28px}
+ .invitation-names{font-size:clamp(1.4rem,5.9vw,2.1rem);white-space:nowrap}
+ .invitation>p{font-size:.91rem;line-height:1.55;margin:13px 0}
+ .invitation>h3{font-size:1.35rem!important}
+ .invitation h2{font-size:clamp(2.4rem,11vw,3.1rem);margin:11px 0}
+ .invitation .date-large{font-size:clamp(1.75rem,8vw,2.5rem);white-space:nowrap;letter-spacing:-.045em}
+ .invitation .eyebrow{font-size:.68rem;letter-spacing:.15em}
+ .invitation p.script:not(.invitation-names){font-size:1.7rem!important;line-height:1.22!important}
+ .invitation .divider{margin:14px 0}
+}
+@media(max-width:360px){
+ section.red-panel{padding:22px 10px}
+ .invitation{padding:63px 12px 24px}
+ .invitation-names{font-size:1.36rem}
+ .invitation .date-large{font-size:1.7rem}
+ .invitation>p{font-size:.83rem}
+}
+
+/* Wedding album: full-screen photo viewer */
+.gallery .photo:has(img){cursor:zoom-in}
+.gallery .photo img{transition:transform .25s ease}
+.gallery .photo:has(img):active img{transform:scale(1.025)}
+.album-lightbox{position:fixed;inset:0;z-index:1000;background:rgba(20,10,13,.96);display:none;align-items:center;justify-content:center;padding:70px 12px 65px}
+.album-lightbox.open{display:flex}
+.album-lightbox img{display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;border-radius:4px}
+.album-lightbox button{position:absolute;appearance:none;border:0;color:white;background:#ffffff25;border-radius:50%;width:40px;height:40px;font-size:23px;cursor:pointer;display:grid;place-items:center}
+.album-lightbox .close{top:15px;right:15px}
+.album-lightbox .prev{left:10px;top:50%;transform:translateY(-50%)}
+.album-lightbox .next{right:10px;top:50%;transform:translateY(-50%)}
+.album-lightbox .counter{position:absolute;bottom:21px;left:0;right:0;text-align:center;color:#f7e9e9;font-size:.85rem}
+
+/* Interactive invitation enhancements */
+.envelope-intro{position:fixed;z-index:3000;inset:0;background:radial-gradient(circle at 50% 35%,#bb4b50,#6f1823 78%);display:flex;align-items:center;justify-content:center;padding:20px;transition:opacity .6s ease,visibility .6s ease}
+.envelope-intro.dismissed{opacity:0;visibility:hidden;pointer-events:none}
+.envelope-card{width:min(100%,360px);min-height:430px;border:1px solid #e5bcaf;border-radius:180px 180px 18px 18px;background:#fff9f5;text-align:center;padding:75px 22px 35px;box-shadow:0 18px 50px #2706095e}
+.envelope-card .intro-names{font-family:'Great Vibes',cursive;color:var(--red);font-size:clamp(2.5rem,9vw,3.5rem);line-height:1.2;margin:20px 0}
+.envelope-card .intro-date{letter-spacing:.14em;color:#7d393c;font-size:.86rem}
+.intro-open{background:var(--red);color:white;border:none;padding:13px 27px;border-radius:999px;font:600 .9rem 'Be Vietnam Pro',sans-serif;cursor:pointer;margin-top:22px;box-shadow:0 7px 20px #90272a3a}
+.intro-open:focus-visible,.quick-actions button:focus-visible,.invite-actions button:focus-visible{outline:3px solid #e9aa75;outline-offset:3px}
+.invite-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:24px}
+.invite-actions button{font:600 .82rem 'Be Vietnam Pro',sans-serif;cursor:pointer;background:white;border:1px solid var(--red);color:var(--red);padding:11px 17px;border-radius:26px}
+.invite-actions button:hover{background:var(--red);color:white}
+.quick-actions{position:fixed;z-index:150;right:14px;bottom:17px;display:flex;flex-direction:column;gap:9px}
+.quick-actions button{border:0;border-radius:50%;width:44px;height:44px;font-size:19px;background:var(--red);color:white;box-shadow:0 3px 12px #43131845;cursor:pointer}
+#backTop{display:none}
+#shareToast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);z-index:3010;background:#342528;color:white;padding:10px 17px;border-radius:25px;font-size:.8rem;text-align:center;min-width:190px;max-width:90%;display:none}
+.reveal-ready .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal-ready .reveal.visible{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal-ready .reveal{opacity:1;transform:none;transition:none}.envelope-intro{transition:none}}
+
+/* Wedding music, falling petals, and December 2026 calendar */
+.quick-actions #musicToggle{display:grid;place-items:center;background:#fff9f5;color:var(--red);border:1px solid #b95b5b;font-size:18px}
+.quick-actions #musicToggle.is-playing{background:var(--red);color:white;box-shadow:0 0 0 4px #9c2a3022}
+.petals-layer{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:140}
+.petal{position:absolute;top:-60px;width:15px;height:19px;opacity:.55;border-radius:75% 10% 70% 15%;background:linear-gradient(130deg,#f6b6bf,#a73c54);animation:petal-fall var(--duration,12s) linear infinite;animation-delay:var(--delay,0s);left:var(--left,50%);transform-origin:center;filter:blur(.15px)}
+.petal:nth-child(3n){background:linear-gradient(130deg,#fff0e6,#d67d8a);width:11px;height:16px}
+@keyframes petal-fall{0%{transform:translate3d(0,-45px,0) rotate(0deg)}50%{transform:translate3d(var(--drift,45px),52vh,0) rotate(220deg)}100%{transform:translate3d(calc(var(--drift,45px)*-1),110vh,0) rotate(450deg)}}
+.wedding-calendar{max-width:390px;margin:27px auto 14px;padding:22px 15px;background:#fffaf7;border:1px solid #ddb9b1;border-radius:17px;box-shadow:0 8px 25px #7d2d2910}
+.calendar-title{font-family:'Playfair Display',serif;color:var(--red);font-weight:700;font-size:1.3rem;margin:0 0 15px}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.calendar-weekday{font-size:.73rem;color:#8f6c6a;padding:5px 0;font-weight:600}
+.calendar-day{display:grid;place-items:center;aspect-ratio:1/1;min-width:0;font-size:.85rem;border-radius:50%}
+.calendar-day.wedding-day{background:var(--red);color:white;font-weight:700;position:relative;box-shadow:0 3px 12px #92282b38}
+.calendar-day.wedding-day::after{content:"♥";position:absolute;font-size:8px;bottom:0;color:#fff1ee}
+.calendar-note{margin:13px auto 0;font-size:.85rem;color:var(--red);font-weight:600}
+@media(max-width:380px){.wedding-calendar{padding:17px 10px}.calendar-day{font-size:.78rem}.quick-actions{right:10px;bottom:11px}}
+@media(prefers-reduced-motion:reduce){.petals-layer{display:none}.petal{animation:none}}
+
+/* Wedding gift QR, self-contained and tested VietQR data */
+.wedding-gift{background:linear-gradient(160deg,#fffdf9 20%,#f9ebe6);padding-top:62px;padding-bottom:70px}
+.wedding-gift>p:not(.eyebrow){font-size:.9rem;line-height:1.8}
+.gift-card{margin:27px auto 0;padding:27px 18px 24px;max-width:380px;border:1px solid #d6aaa5;background:white;border-radius:20px;box-shadow:0 12px 35px #812d2c13}
+.gift-bank{font-weight:700;color:var(--red);font-size:1.16rem;margin:0}
+.gift-name{font-size:.85rem;letter-spacing:.05em;font-weight:600;margin:3px 0 14px}
+.gift-qr{width:min(100%,258px);margin:10px auto 0;padding:7px;border:1px solid #e9d9d6;border-radius:12px;background:white}
+.gift-qr svg{display:block;width:100%;height:auto;image-rendering:pixelated}
+.gift-account-label{margin:18px 0 2px;color:#796461;font-size:.79rem}
+.gift-account{font:700 1.38rem 'Be Vietnam Pro',sans-serif;letter-spacing:.06em;color:#432b2d;margin:0 0 14px}
+.gift-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.gift-actions button{cursor:pointer;border:1px solid var(--red);background:var(--red);color:white;border-radius:26px;padding:11px 15px;font:600 .78rem 'Be Vietnam Pro',sans-serif}
+.gift-actions button+button{background:white;color:var(--red)}
+.gift-actions button:focus-visible{outline:3px solid #e6a1a5;outline-offset:2px}
+.gift-tip{color:#806c6c;font-size:.72rem;line-height:1.6;margin:17px 0 0}
+@media(max-width:360px){.gift-actions{flex-direction:column}.gift-actions button{width:100%}}
+
+/* Full 30-image wedding album: mobile-first, reveal on demand */
+.album-full-title{font-size:1.45rem;color:var(--red);margin:50px 0 6px}
+.album-full-desc{font-size:.78rem;color:#7d6967;margin:0 auto 19px}
+.full-album{gap:9px;margin-top:12px}
+.full-album .photo{aspect-ratio:3/4;border-radius:11px;cursor:zoom-in;background:#e9ddda}
+.full-album .photo:first-child{grid-column:span 2;aspect-ratio:4/3}
+.full-album:not(.expanded) .photo:nth-child(n+7){display:none}
+.album-show-all{display:inline-block;margin-top:21px;padding:13px 25px;border:1px solid var(--red);background:var(--red);color:white;border-radius:35px;font-family:'Be Vietnam Pro',sans-serif;font-weight:600;cursor:pointer}
+.album-show-all:hover{background:#771c22}
+.album-show-all:focus-visible{outline:3px solid #edc0ae;outline-offset:3px}
+@media(max-width:420px){.full-album{gap:7px}.album-full-title{margin-top:40px}}
+
+/* Wedding photo book: only five photos are shown inline; all spread images live in a separate scrollable viewer. */
+.album-book-intro{font-size:.87rem;color:#876869;max-width:320px;margin:24px auto 6px}
+.album-book-open{background:var(--red);color:#fff;border:none;border-radius:999px;padding:15px 30px;font:700 .9rem 'Be Vietnam Pro',sans-serif;letter-spacing:.06em;cursor:pointer;box-shadow:0 8px 24px #92282b35}
+.album-book-open:focus-visible,.album-book-header button:focus-visible{outline:3px solid #e8b3a2;outline-offset:3px}
+
+/* Full-screen wedding photo book: never crop the source album spreads. */
+.album-book-overlay{position:fixed;inset:0;z-index:2800;background:#170e12;display:none;color:#fff}
+.album-book-overlay.open{display:block}
+.book-fullscreen{height:100%;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
+.book-viewer-top{position:relative;z-index:3;min-height:63px;padding:calc(9px + env(safe-area-inset-top)) 13px 9px 20px;background:linear-gradient(#200e17ee,#200e1766);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.book-viewer-title{font:400 clamp(1.8rem,6vw,2.5rem) 'Great Vibes',cursive;white-space:nowrap;line-height:1.1}
+.book-close,.book-nav{display:grid;place-items:center;border:1px solid #fff5;background:#ffffff24;color:white;border-radius:50%;width:43px;height:43px;flex:0 0 43px;font-size:29px;cursor:pointer;touch-action:manipulation}
+.book-close:focus-visible,.book-nav:focus-visible{outline:3px solid #ffc7b2;outline-offset:2px}
+.book-viewer-stage{position:relative;overflow:hidden;min-height:0;touch-action:pan-y;user-select:none;-webkit-user-select:none;display:grid;place-items:center;background:radial-gradient(ellipse at center,#442329 0%,#170e12 75%)}
+.book-page-track{height:100%;width:100%;display:grid;place-items:center;position:relative;overflow:hidden}
+.book-page-image{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;user-select:none;-webkit-user-drag:none;will-change:transform,opacity}
+.book-viewer-bottom{min-height:94px;padding:10px 16px calc(11px + env(safe-area-inset-bottom));background:linear-gradient(#200e1766,#200e17ee);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.book-status{text-align:center;min-width:0;flex:1;font-family:'Be Vietnam Pro',sans-serif;font-size:.8rem}
+.book-status small{display:block;font-size:.66rem;line-height:1.4;color:#f3d7d7;margin-top:8px}
+.book-progress{height:3px;max-width:210px;margin:8px auto 0;background:#ffffff35;border-radius:8px;overflow:hidden}
+.book-progress span{display:block;height:100%;width:9.1%;background:#f4baba;border-radius:8px;transition:width .35s ease}
+.book-image-error{position:absolute;inset:0;display:grid;place-items:center;padding:30px;text-align:center;font-size:.89rem;color:#f6d2d2;pointer-events:none}
+.book-image-error[hidden]{display:none}
+.book-transition-slide-in-next{animation:bookInNext .56s cubic-bezier(.2,.8,.2,1) both}
+.book-transition-slide-out-next{animation:bookOutNext .56s ease both}
+.book-transition-slide-in-prev{animation:bookInPrev .56s cubic-bezier(.2,.8,.2,1) both}
+.book-transition-slide-out-prev{animation:bookOutPrev .56s ease both}
+.book-transition-fade-in{animation:bookFadeIn .56s ease both}
+.book-transition-fade-out{animation:bookFadeOut .56s ease both}
+.book-transition-zoom-in{animation:bookZoomIn .56s cubic-bezier(.2,.8,.2,1) both}
+.book-transition-zoom-out{animation:bookZoomOut .56s ease both}
+.book-transition-flip-in{animation:bookFlipIn .56s ease both}
+.book-transition-flip-out{animation:bookFlipOut .56s ease both}
+@keyframes bookInNext{from{opacity:.35;transform:translateX(95%)}to{opacity:1;transform:translateX(0)}}
+@keyframes bookOutNext{from{opacity:1;transform:translateX(0)}to{opacity:.3;transform:translateX(-80%)}}
+@keyframes bookInPrev{from{opacity:.35;transform:translateX(-95%)}to{opacity:1;transform:translateX(0)}}
+@keyframes bookOutPrev{from{opacity:1;transform:translateX(0)}to{opacity:.3;transform:translateX(80%)}}
+@keyframes bookFadeIn{from{opacity:0;filter:blur(8px)}to{opacity:1;filter:blur(0)}}
+@keyframes bookFadeOut{from{opacity:1}to{opacity:0}}
+@keyframes bookZoomIn{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:scale(1)}}
+@keyframes bookZoomOut{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(1.13)}}
+@keyframes bookFlipIn{from{opacity:0;transform:perspective(900px) rotateY(-18deg) scale(.92)}to{opacity:1;transform:perspective(900px) rotateY(0) scale(1)}}
+@keyframes bookFlipOut{from{opacity:1;transform:perspective(900px) rotateY(0)}to{opacity:0;transform:perspective(900px) rotateY(18deg) scale(.92)}}
+@media(max-width:440px){.book-viewer-top{min-height:58px}.book-viewer-bottom{min-height:84px;padding-left:12px;padding-right:12px}.book-nav{width:40px;height:40px;flex-basis:40px}}
+@media(prefers-reduced-motion:reduce){.book-page-image{animation:none!important}.book-progress span{transition:none}}
+
+/* Fix footer signature wrapping on narrow phones; preserve calligraphy. */
+footer{overflow:hidden}
+footer .script{display:block;max-width:100%;font-size:clamp(1.35rem,6.3vw,2.85rem);line-height:1.25;white-space:nowrap;letter-spacing:-.03em;margin:14px auto 20px}
+@media(max-width:360px){footer{padding-left:11px;padding-right:11px}footer .script{font-size:clamp(1.25rem,6.1vw,2.2rem)}}
+/* QR readability: full quiet-zone and crisp square modules. */
+.gift-qr{overflow:hidden;aspect-ratio:1/1;display:grid;place-items:center;padding:5px}
+.gift-qr svg{width:100%;height:100%;display:block;image-rendering:pixelated}
+
+/* Render VietQR as a single raster canvas to prevent split modules on mobile browsers. */
+.gift-qr canvas{display:block;width:100%;height:auto;aspect-ratio:1/1;image-rendering:pixelated;background:#fff}
