@@ -13,7 +13,7 @@ const PHOTOS={
 };
 function photoUrl(value){if(!value)return "";const match=value.match(/drive\.google\.com\/(?:file\/d\/|open\?id=)([a-zA-Z0-9_-]+)/);return match?"https://drive.google.com/thumbnail?id="+match[1]+"&sz=w1600":value}
 document.querySelectorAll("[data-photo]").forEach(el=>{const src=photoUrl(PHOTOS[el.dataset.photo]);if(src){const img=document.createElement("img");img.src=src;img.alt="Ảnh cưới Thanh Tòng và Thu An";img.loading="lazy";img.onerror=()=>{img.remove()};el.prepend(img);const ph=el.querySelector(".placeholder");if(ph)ph.remove()}});
-function tick(){const t=new Date(`2026-12-${weddingDay}T08:00:00+07:00`).getTime()-Date.now();const s=Math.max(0,Math.floor(t/1000));const values=[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60];["days","hours","minutes","seconds"].forEach((id,i)=>document.getElementById(id).textContent=String(values[i]).padStart(2,"0"))}tick();setInterval(tick,1000);
+function tick(){const t=new Date(`2026-12-${weddingDay}T09:00:00+07:00`).getTime()-Date.now();const s=Math.max(0,Math.floor(t/1000));const values=[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60];["days","hours","minutes","seconds"].forEach((id,i)=>document.getElementById(id).textContent=String(values[i]).padStart(2,"0"))}tick();setInterval(tick,1000);
 
 /* Tap an album image to view it full screen; swipe to navigate on mobile. */
 (()=>{
@@ -62,7 +62,7 @@ function tick(){const t=new Date(`2026-12-${weddingDay}T08:00:00+07:00`).getTime
  document.getElementById('shareInvite').addEventListener('click',share);
  document.getElementById('quickShare').addEventListener('click',share);
  document.getElementById('saveDate').addEventListener('click',()=>{
-  const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Thanh Tong Thu An//Wedding//VI','BEGIN:VEVENT','UID:wedding-20261227-thanhtong-thuan@invitation','DTSTAMP:20261122T000000Z','DTSTART;TZID=Asia/Ho_Chi_Minh:20261227T080000','DTEND;TZID=Asia/Ho_Chi_Minh:20261227T100000','SUMMARY:Le tan hon Thanh Tong va Thu An','LOCATION:242 Ap Thanh Phong\\, Xa Thanh Hung\\, An Giang','DESCRIPTION:Tran trong kinh moi den chung vui cung gia dinh','END:VEVENT','END:VCALENDAR'];
+  const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Thanh Tong Thu An//Wedding//VI','BEGIN:VEVENT','UID:wedding-20261227-thanhtong-thuan@invitation','DTSTAMP:20261122T000000Z','DTSTART;TZID=Asia/Ho_Chi_Minh:20261227T090000','DTEND;TZID=Asia/Ho_Chi_Minh:20261227T110000','SUMMARY:Le tan hon Thanh Tong va Thu An','LOCATION:242 Ap Thanh Phong\\, Xa Thanh Hung\\, An Giang','DESCRIPTION:Tran trong kinh moi den chung vui cung gia dinh','END:VEVENT','END:VCALENDAR'];
   if(isBride){for(let i=0;i<lines.length;i++)lines[i]=lines[i].replaceAll('20261227','20261226').replace('Le tan hon Thanh Tong va Thu An','Le vu quy Thu An va Thanh Tong').replace('242 Ap Thanh Phong\\, Xa Thanh Hung\\, An Giang','409 Ap Phuoc Loc\\, Xa Thanh Phu\\, Can Tho');}
   const url=URL.createObjectURL(new Blob([lines.join('\r\n')+'\r\n'],{type:'text/calendar;charset=utf-8'}));
   const a=document.createElement('a');a.href=url;a.download=isBride?'le-vu-quy-thu-an-thanh-tong.ics':'le-tan-hon-thanh-tong-thu-an.ics';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);notify('Đã tạo lịch cưới để thêm vào điện thoại');
